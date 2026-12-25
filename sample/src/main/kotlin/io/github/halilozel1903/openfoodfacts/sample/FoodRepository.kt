@@ -57,7 +57,7 @@ class FoodRepository(private val client: OpenFoodFactsClient) {
                     // Open Food Facts asks every app to name itself and a way to reach its developers.
                     UserAgent(
                         appName = "OpenFoodFactsKotlinSample",
-                        version = "1.0.0",
+                        version = "1.1.0",
                         contact = "https://github.com/halilozel1903/openfoodfacts-kotlin",
                     ),
                 ) {
