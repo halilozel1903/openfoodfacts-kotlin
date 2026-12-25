@@ -6,7 +6,7 @@ package io.github.halilozel1903.openfoodfacts
  *
  * ```kotlin
  * UserAgent(appName = "FoodScanner", version = "2.1", contact = "dev@example.com")
- * // FoodScanner/2.1 (dev@example.com) openfoodfacts-kotlin/1.0.0
+ * // FoodScanner/2.1 (dev@example.com) openfoodfacts-kotlin/1.1.0
  * ```
  */
 public class UserAgent private constructor(
@@ -21,7 +21,7 @@ public class UserAgent private constructor(
 
     public companion object {
         /** This library's own product token, appended to every agent built from parts. */
-        public const val LIBRARY_TOKEN: String = "openfoodfacts-kotlin/1.0.0"
+        public const val LIBRARY_TOKEN: String = "openfoodfacts-kotlin/1.1.0"
 
         /**
          * Uses [value] as is, for an agent you already format yourself. It must still name your app and a contact,

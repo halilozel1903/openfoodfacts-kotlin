@@ -27,7 +27,7 @@ class ClientTest {
     fun productRequestWithFieldsAndUserAgent() = runTest {
         val engine = MockEngine { request ->
             assertEquals("/api/v2/product/3017620422003", request.url.encodedPath)
-            assertEquals("FoodScanner/2.1 (dev@example.com) openfoodfacts-kotlin/1.0.0", request.headers[HttpHeaders.UserAgent])
+            assertEquals("FoodScanner/2.1 (dev@example.com) openfoodfacts-kotlin/1.1.0", request.headers[HttpHeaders.UserAgent])
             assertEquals("code,product_name", request.url.parameters["fields"])
             assertEquals("en", request.url.parameters["lc"])
             respond(Fixtures.read("product-3017620422003.json"), HttpStatusCode.OK, headersOf(HttpHeaders.ContentType, "application/json"))
@@ -171,7 +171,7 @@ class ClientTest {
 
     @Test
     fun userAgentRules() {
-        assertEquals("My-Food-App/1.0 (a@b.c) openfoodfacts-kotlin/1.0.0", UserAgent("My Food App", "1.0", "a@b.c").value)
+        assertEquals("My-Food-App/1.0 (a@b.c) openfoodfacts-kotlin/1.1.0", UserAgent("My Food App", "1.0", "a@b.c").value)
         assertFailsWith<IllegalArgumentException> { UserAgent("App", "1.0", " ") }
         assertFailsWith<IllegalArgumentException> { UserAgent.custom("ktor-client") }
         assertEquals("Shelf/3 (https://shelf.example)", UserAgent.custom("Shelf/3 (https://shelf.example)").value)
